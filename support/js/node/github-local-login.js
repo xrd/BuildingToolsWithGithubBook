@@ -103,7 +103,6 @@ app.get('/auth/github',
 app.get('/auth/github/callback', 
   passport.authenticate('github', { failureRedirect: '/login' }),
   function(req, res) {
-      console.log( "auth token here: ", authTokens[req.user.id] );
       req.session.token = authTokens[req.user.id];
       res.redirect('/');
   });
